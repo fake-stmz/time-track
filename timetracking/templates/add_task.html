@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление задачи</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+    <main>
+        <h1 class="uk-heading-small uk-text-center uk-margin-top">Добавление задачи</h1>
+        <div class="uk-container">
+            <form method="post" class="uk-card uk-card-default uk-card-body uk-margin-top">
+                {% csrf_token %}
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="description">Описание</label>
+                    <div class="uk-form-controls">
+                        <textarea class="uk-textarea" rows="5" id="description" type="text" name="description"></textarea>
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="duration">Время выполнения (мин.)</label>
+                    <div class="uk-form-controls">
+                        <input class="uk-input" id="duration" type="number" name="duration">
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <button type="submit" class="uk-button uk-button-primary uk-width-1-1">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

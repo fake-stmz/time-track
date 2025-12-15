@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.1/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+    <main class="uk-container">
+        <h1 class="uk-heading-small uk-text-center uk-margin-top">Список задач</h1>
+
+        <a class="uk-button uk-button-primary uk-margin-top uk-margin-bottom uk-width-1-1" href="{% url 'add_task' %}">Добавить задачу</a>
+
+        <div class="uk-container">
+            <form method="get" class="uk-form uk-card uk-card-default uk-card-body">
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="duration">Время выполнения (мин.)</label>
+                    <div class="uk-form-controls">
+                        <input class="uk-input" id="duration" type="number" name="duration" value="{{ duration_filter }}">
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <button type="submit" class="uk-button uk-button-primary uk-width-1-1">Отфильтровать</button>
+                </div>
+            </form>
+        </div>
+
+        <p class="uk-text-bold">Сумма времени на выполнение задач: {{ time_sum }} мин.</p>
+
+        <div class="uk-margin-top uk-margin-bottom uk-container">
+            {% for task in tasks %}
+            <div class="uk-card uk-card-default uk-card-body uk-margin">
+                <h3 class="uk-card-title">Задача №{{ task.id }}</h3>
+                <p>Описание:</p>
+                <pre>{{ task.description }}</pre>
+                <p>Время выполнения: {{ task.duration }} мин.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
